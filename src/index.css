@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ivory-100 text-forest-950 font-arabic antialiased;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  font-kerning: normal;
+}
+
+/* Arabic typography: keep words intact, natural spacing, correct line height */
+:lang(ar),
+html[lang='ar'] body,
+html[lang='ar'] input,
+html[lang='ar'] textarea,
+html[lang='ar'] button,
+html[lang='ar'] select {
+  line-height: 1.85;
+  hyphens: none;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] h3,
+html[lang='ar'] .font-display {
+  line-height: 1.45;
+  letter-spacing: 0 !important;
+  word-spacing: normal;
+}
+
+html[lang='fr'] h1,
+html[lang='fr'] h2,
+html[lang='fr'] h3,
+html[lang='fr'] .font-display {
+  line-height: 1.25;
+}
+
+/* Tracking utilities must not break Arabic letter joining */
+html[lang='ar'] .tracking-widest,
+html[lang='ar'] .tracking-\[0\.2em\] {
+  letter-spacing: 0.04em !important;
+}
+
+/* Prevent cramped single-line clamps in Arabic */
+html[lang='ar'] .line-clamp-2 {
+  line-height: 1.7;
+}
+
+/* Thin elegant scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f4efe3;
+}
+::-webkit-scrollbar-thumb {
+  background: #96bda9;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #488065;
+}
+
+/* Hide number input spinners for quantity controls */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RTL-aware flips for directional icons */
+[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
